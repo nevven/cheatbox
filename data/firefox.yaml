@@ -6,8 +6,8 @@ STYLE:
 
 Navigation:
   - command: Alt + <-
-    description: Backspace
-  - command: Alt + <-
+    description: Back
+  - command: Alt + ->
     description: Forward
   - command: Alt + Home
     description: Home
