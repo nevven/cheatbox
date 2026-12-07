@@ -1,0 +1,67 @@
+STYLE:
+  name: Vim
+  command_width: 20
+  outer_width: 135
+  primary_color: cyan
+
+Jumps:
+  - command: "gd"
+    description: Go to local definition
+  - command: "Ctrl + o"
+    description: Back to previous location
+  - command: "Ctrl + i"
+    description: Forward again
+  - command: "''"
+    description: Back to previous cursor position
+  - command: ":jumps"
+    description: Show jump history
+
+Changes:
+  - command: "`."
+    description: Last place where text was changed
+  - command: "g;"
+    description: Backward through change locations
+  - command: "g,"
+    description: Forward through change locations
+
+Screen:
+  - command: "H / M / L"
+    description: Cursor to high / middle / low of screen
+  - command: "zz"
+    description: Scroll cursor line to center
+  - command: "zt"
+    description: Scroll cursor line to top
+
+Search & Replace:
+  - command: "*"
+    description: Jump to next match of word under cursor
+  - command: ":s/old/new/g"
+    description: Replace in current line
+  - command: ":%s/old/new/g"
+    description: Replace in whole file
+
+Editing:
+  - command: "yiw / yaw"
+    description: Copy inner word / a word (+ space)
+  - command: ">> / <<"
+    description: Indent / outdent current line
+  - command: "> / < (Visual)"
+    description: Indent / outdent selection
+
+Visual:
+  - command: "va{"
+    description: Select around braces
+  - command: "vi{"
+    description: Select inside braces
+  - command: "v$"
+    description: Select to end of line
+
+Surround (vim-surround plugin):
+  - command: "ys<target><wrap>"
+    description: You surround
+  - command: "cs<old><new>"
+    description: Change surround
+  - command: "ds<target>"
+    description: Delete surround
+  - command: "S<wrap> (Visual)"
+    description: Surround selection

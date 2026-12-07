@@ -3,7 +3,7 @@ from pathlib import Path
 
 class Data:
     data_dir = Path(__file__).parent.parent / "data"
-    aliases = {"ff": "firefox"}
+    aliases = {"ff": "firefox", "vi": "vim"}
 
     def __init__(self, domain: str):
         self.domain = self.aliases.get(domain, domain)
