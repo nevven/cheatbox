@@ -3,15 +3,25 @@ from pathlib import Path
 
 class Data:
     data_dir = Path(__file__).parent.parent / "data"
+    aliases = {"ff": "firefox"}
 
     def __init__(self, domain: str):
-        self.domain = domain
+        self.domain = self.aliases.get(domain, domain)
         self.content = self._read_domain()
 
     @classmethod
     def list_domains(cls) -> list[str]:
         """List available cheatsheets"""
         return sorted([file.stem for file in cls.data_dir.glob("*.yaml")])
+
+    @classmethod
+    def list_domains_with_aliases(cls) -> list[str]:
+        """List available cheatsheets, with aliases appended (e.g. firefox/ff)"""
+        labels = []
+        for domain in cls.list_domains():
+            names = [domain] + [alias for alias, target in cls.aliases.items() if target == domain]
+            labels.append("/".join(names))
+        return labels
 
     def _read_domain(self) -> dict:
         """Read the content of the domain"""
